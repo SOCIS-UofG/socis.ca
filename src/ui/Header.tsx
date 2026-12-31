@@ -49,6 +49,8 @@ export function Header({
       const slices = createSlices(canvas, word);
 
       slicesRef.current = slices;
+      slices.draw(0, performance.now() / 1000);
+      canvas.dataset.live = "";
       cleanUps.push(
         watchWidth(canvas, slices.resize),
         watchVisible(canvas, (isVisible) => {
