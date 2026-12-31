@@ -5,9 +5,12 @@ export interface FieldProps {
   label: string;
   value: string;
   onType: (value: string) => void;
-  type?: "text" | "date" | "time" | "email" | "search";
+  type?: "text" | "date" | "time" | "email" | "password" | "search";
   hint?: string;
+  minLength?: number;
   maxLength?: number;
+  /** Tells password managers what this is. */
+  autoComplete?: string;
   isLong?: boolean;
   isRequired?: boolean;
   isLocked?: boolean;
@@ -22,7 +25,9 @@ export function Field({
   onType,
   type = "text",
   hint,
+  minLength,
   maxLength,
+  autoComplete = "off",
   isLong = false,
   isRequired = false,
   isLocked = false,
@@ -32,6 +37,7 @@ export function Field({
     id,
     name,
     value,
+    minLength,
     maxLength,
     placeholder: hint,
     required: isRequired,
@@ -51,7 +57,7 @@ export function Field({
         <input
           {...shared}
           type={type}
-          autoComplete="off"
+          autoComplete={autoComplete}
           onChange={(event) => onType(event.target.value)}
         />
       )}

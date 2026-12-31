@@ -11,6 +11,7 @@ export const SITES = {
 export type Site = keyof typeof SITES;
 
 export const SIGN_IN_URL = `${SITES.auth}/signin`;
+export const SIGN_UP_URL = `${SITES.auth}/signup`;
 
 export const LINKS = {
   discord: "https://discord.com/invite/vhryqfkQ3u",

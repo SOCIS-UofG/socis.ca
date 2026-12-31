@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import { Header } from "@/ui/Header";
-import { LINKS, SIGN_IN_URL } from "@/ui/sites";
+import { LINKS, SIGN_IN_URL, SIGN_UP_URL } from "@/ui/sites";
 import { Socials } from "@/ui/Socials";
 
 export const metadata: Metadata = { title: "Join" };
@@ -24,6 +24,18 @@ export default function JoinPage() {
         Come build things with us.
       </Header>
       <section className="band raised split">
+        <h2 className="title">Get your card</h2>
+        <div>
+          <p>
+            Make an account with your @uoguelph.ca email. You get a card, and
+            you can tell us which events you&apos;re coming to.
+          </p>
+          <a className="button big" href={SIGN_UP_URL}>
+            Make an account
+          </a>
+        </div>
+      </section>
+      <section className="band split">
         <h2 className="title">Get the emails</h2>
         <div>
           <p>
@@ -34,7 +46,7 @@ export default function JoinPage() {
           </a>
         </div>
       </section>
-      <section className="band split">
+      <section className="band raised split">
         <h2 className="title">Or just lurk</h2>
         <div>
           <p>Follow us and show up when something looks good.</p>
@@ -46,7 +58,7 @@ export default function JoinPage() {
           </div>
         </div>
       </section>
-      <section className="band raised split">
+      <section className="band split">
         <h2 className="title">Or help run it</h2>
         <div>
           <p>
