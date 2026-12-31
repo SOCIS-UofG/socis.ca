@@ -12,12 +12,15 @@ const SECURITY_HEADERS = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  agentRules: false,
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
       { protocol: "https", hostname: "files.stripe.com" },
     ],
   },
+
+  experimental: { agentUpgrade: false },
 
   headers: async () => [{ source: "/(.*)", headers: SECURITY_HEADERS }],
 
