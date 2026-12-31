@@ -1,24 +1,38 @@
 # socis.ca
 
-# License
-MIT License
+The main site: the home page, the team, how to join and the policies.
 
-Copyright (c) 2023 Simpson Computer Technologies Research
+![The site](docs/screenshot.png)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+It's built with Next.js, React and TypeScript, with Prisma and Postgres for the data.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## Run it
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. Copy `.env.example` to `.env` and fill it in.
+2. Install and start it:
+
+```bash
+npm install
+npm run dev
+```
+
+It's on http://localhost:3000. `npm run check` runs the types, the linter and the formatter.
+
+## Where things are
+
+- `src/app`: the pages
+- `src/components`: the parts only this site uses
+- `src/server`: everything that touches the database, sign-in and photos
+- `src/ui`: the design every SOCIS site shares
+
+`src/ui` and most of `src/server` are the same in every SOCIS repo. If you change something there, copy it to the others.
+
+## Good to know
+
+- Every action in `src/server` checks who you are and what you're allowed to do. Do that in new ones too, because hiding a button doesn't stop anybody.
+- People sign in on auth.socis.ca. This site only reads the cookie, so `NEXTAUTH_SECRET` has to match.
+- All the sites share one database. The build doesn't change it. If you edit `prisma/schema.prisma`, edit it in every repo, then run `npx prisma db push` once. A brand-new database needs that too, because it doesn't have any tables yet.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

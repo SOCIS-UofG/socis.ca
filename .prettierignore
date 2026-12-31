@@ -1,0 +1,6 @@
+.next
+package-lock.json
+src/ui/logo.json
+src/app/icon.svg
+public
+docs
