@@ -43,6 +43,7 @@ It's on http://localhost:3000. `npm run check` runs the types, the linter and th
 - Every action in `src/server` checks who you are and what you're allowed to do. Do that in new ones too, because hiding a button doesn't stop anybody.
 
 - All the sites share one database, and only the auth.socis.ca repo's build updates its tables. If you edit `prisma/schema.prisma`, edit it in every repo and deploy auth.socis.ca first.
+- Admins change the links, like Discord and the exec form, and the policy PDFs on the account site's `/admin`. What the links start as is in `src/ui/siteLinks.ts`.
 - The addresses of all the sites are in `src/ui/sites.ts`. Previews use the ones that start with `dev-`, like https://dev-socisuofg.vercel.app.
 
 ## License

@@ -1,16 +1,14 @@
 import { type Metadata } from "next";
+import { getLinks } from "@/server/siteLinks";
 import { Header } from "@/ui/Header";
-import { LINKS, SIGN_IN_URL, SIGN_UP_URL } from "@/ui/sites";
+import { SIGN_IN_URL, SIGN_UP_URL } from "@/ui/sites";
 import { Socials } from "@/ui/Socials";
 
 export const metadata: Metadata = { title: "Join" };
 
-const APPLY_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLScORGBgbaR2bTcIz7-1jPkMrTReXvOUCAp3_gj9jj16NfKjBQ/viewform?usp=sf_link";
-const UPDATES_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSezhrgnDqxv39uXXcdy-ebuYh6_QIsQDwNwfDZXXtUJ75xcSQ/viewform?usp=sf_link";
+export default async function JoinPage() {
+  const links = await getLinks();
 
-export default function JoinPage() {
   return (
     <>
       <Header
@@ -41,7 +39,7 @@ export default function JoinPage() {
           <p>
             Sign up for updates and we&apos;ll tell you what&apos;s coming up.
           </p>
-          <a className="button big" href={UPDATES_URL}>
+          <a className="button big" href={links.updates}>
             Sign up for updates
           </a>
         </div>
@@ -51,8 +49,8 @@ export default function JoinPage() {
         <div>
           <p>Follow us and show up when something looks good.</p>
           <div className="row">
-            <Socials />
-            <a className="button big plain" href={LINKS.linktree}>
+            <Socials links={links} />
+            <a className="button big plain" href={links.linktree}>
               Everything else
             </a>
           </div>
@@ -65,7 +63,7 @@ export default function JoinPage() {
             Run events, fix the website, make posters. Tell us what you&apos;re
             into.
           </p>
-          <a className="button big" href={APPLY_URL}>
+          <a className="button big" href={links.apply}>
             Apply to be an exec
           </a>
         </div>

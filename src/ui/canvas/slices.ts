@@ -36,7 +36,7 @@ export function createSlices(canvas: HTMLCanvasElement, text: string): Slices {
   let restUntil = 0;
   const swappedAt = new Map<number, number>();
 
-  const resize = (): void => {
+  const measure = (): void => {
     surface = fit(canvas);
     word = drawWord(surface, text, { ground: BLACK, ink: WHITE });
 
@@ -113,7 +113,7 @@ export function createSlices(canvas: HTMLCanvasElement, text: string): Slices {
 
   const draw = (seconds: number, time: number): void => {
     if (!word.width || !word.height) {
-      resize();
+      measure();
 
       return;
     }
@@ -138,6 +138,12 @@ export function createSlices(canvas: HTMLCanvasElement, text: string): Slices {
     // The links at the top stay readable
     context.fillStyle = BLACK;
     context.fillRect(0, 0, width, NAV_HEIGHT);
+  };
+
+  /** Resizing empties the canvas, so this draws right away instead of leaving a blank frame. */
+  const resize = (): void => {
+    measure();
+    draw(0, performance.now() / 1000);
   };
 
   const mixUp = (sort: SortName = sortName): void => {
@@ -165,7 +171,7 @@ export function createSlices(canvas: HTMLCanvasElement, text: string): Slices {
     rest();
   };
 
-  resize();
+  measure();
   mixUp();
 
   return { draw, resize, push, mixUp };
