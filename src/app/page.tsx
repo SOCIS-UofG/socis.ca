@@ -1,17 +1,14 @@
 import { CardMaker } from "@/components/CardMaker";
-import { Shelf } from "@/components/Shelf";
 import { Upcoming } from "@/components/Upcoming";
 import { getClubs } from "@/server/clubs";
 import { getEvents, summarize } from "@/server/events";
-import { getShelf } from "@/server/shelf";
 import { ClubRow } from "@/ui/ClubRow";
 import { Header } from "@/ui/Header";
 
 export default async function HomePage() {
-  const [{ upcoming, past }, clubs, products] = await Promise.all([
+  const [{ upcoming, past }, clubs] = await Promise.all([
     getEvents(),
     getClubs(),
-    getShelf(),
   ]);
 
   return (
@@ -25,7 +22,6 @@ export default async function HomePage() {
           <ClubRow key={club.id} club={club} />
         ))}
       </section>
-      <Shelf products={products} />
       <CardMaker />
     </>
   );

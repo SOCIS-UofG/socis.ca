@@ -10,7 +10,6 @@ export const SITES = {
   home: getAddress("socisuofg"),
   events: getAddress("events-socisuofg"),
   clubs: getAddress("clubs-socisuofg"),
-  store: getAddress("store-socisuofg"),
   account: getAddress("account-socisuofg"),
   auth: getAddress("auth-socisuofg"),
 } as const;
@@ -34,7 +33,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Events", site: "events", path: "/" },
   { label: "Clubs", site: "clubs", path: "/" },
   { label: "Projects", site: "clubs", path: "/projects" },
-  { label: "Store", site: "store", path: "/" },
   { label: "Team", site: "home", path: "/team" },
   { label: "Account", site: "account", path: "/" },
 ];

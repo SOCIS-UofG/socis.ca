@@ -875,46 +875,13 @@ a.club:hover h2 {
   letter-spacing: -0.02em;
 }
 
-/* The store */
-
-.product {
-  display: grid;
-  align-content: start;
-  gap: 18px;
-  font-weight: 800;
-  font-size: 23px;
-  line-height: 1.2;
-}
-
-.four.shelf {
-  gap: 40px 36px;
-}
-
-.goods {
-  width: 100%;
-  aspect-ratio: 1;
-}
-
-.goods > * {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.product:hover .goods > * {
-  transform: rotate(-4deg) scale(1.05);
-}
+/* The card next to the password form */
 
 .showcase {
   display: grid;
   place-items: center;
   padding: 40px;
   background: var(--black);
-}
-
-.showcase .goods {
-  max-width: 560px;
 }
 
 /* Tables, which turn into lists on phones */
@@ -1154,17 +1121,6 @@ td .result {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .shelf,
-  .four.shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 16px;
-  }
-
-  .product {
-    gap: 10px;
-    font-size: 17px;
-  }
-
   .pass {
     width: 94%;
     margin-inline: auto;
@@ -1210,10 +1166,6 @@ td .result {
   .details,
   .project:nth-of-type(even) .details {
     padding: 44px 16px 60px;
-  }
-
-  .showcase .goods {
-    max-width: 320px;
   }
 
   .preview {
