@@ -1,16 +1,27 @@
+/** "dev-" on previews, so they link to each other. next.config.ts sets it. */
+const PREFIX = process.env.SITE_PREFIX ?? "";
+
+function getAddress(name: string): string {
+  return `https://${PREFIX}${name}.vercel.app`;
+}
+
 /** Every part of SOCIS is its own site. */
 export const SITES = {
-  home: "https://socis.ca",
-  events: "https://events.socis.ca",
-  clubs: "https://clubs.socis.ca",
-  store: "https://store.socis.ca",
-  account: "https://account.socis.ca",
-  auth: "https://auth.socis.ca",
+  home: getAddress("socisuofg"),
+  events: getAddress("events-socisuofg"),
+  clubs: getAddress("clubs-socisuofg"),
+  store: getAddress("store-socisuofg"),
+  account: getAddress("account-socisuofg"),
+  auth: getAddress("auth-socisuofg"),
 } as const;
 
 export type Site = keyof typeof SITES;
 
-export const SIGN_IN_URL = `${SITES.auth}/signin`;
+/** Every site people can sign in to has both of these. */
+export const SIGN_IN_PATH = "/api/signin";
+export const SIGN_OUT_PATH = "/api/signout";
+
+export const SIGN_IN_URL = `${SITES.account}${SIGN_IN_PATH}`;
 export const SIGN_UP_URL = `${SITES.auth}/signup`;
 
 export const LINKS = {

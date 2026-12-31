@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Header } from "./Header";
 import { Notice } from "./Notice";
-import { JOIN_ITEM, getHref, SIGN_IN_URL, type Site, SITES } from "./sites";
+import { JOIN_ITEM, getHref, SIGN_IN_PATH, type Site, SITES } from "./sites";
 
 export function SignInFirst({ site }: { site: Site }) {
   return (
@@ -9,7 +9,7 @@ export function SignInFirst({ site }: { site: Site }) {
       title="Sign in first"
       actions={
         <>
-          <a className="button big" href={SIGN_IN_URL}>
+          <a className="button big" href={SIGN_IN_PATH}>
             Sign in
           </a>
           <Link className="button big plain" href={getHref(JOIN_ITEM, site)}>
