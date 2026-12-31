@@ -1,56 +1,31 @@
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
-import "@/styles/globals.css";
+import { type Metadata, type Viewport } from "next";
+import { type ReactNode } from "react";
+import { getUser } from "@/server/session";
+import { Shell } from "@/ui/Shell";
+import { SITES } from "@/ui/sites";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-});
+export const dynamic = "force-dynamic";
+
+export const viewport: Viewport = { themeColor: "#0b0b0c" };
 
 export const metadata: Metadata = {
-  title: "SOCIS | Home",
+  metadataBase: new URL(SITES.home),
+  title: { default: "SOCIS", template: "%s | SOCIS" },
   description:
-    "The Society of Computing and Information Science (SOCIS) is a student organization at the University of Guelph.",
-  authors: [
-    {
-      name: "SOCIS",
-      url: "https://socis.ca",
-    },
-  ],
-  keywords: [
-    "socis",
-    "society",
-    "computing",
-    "information",
-    "science",
-    "uog",
-    "guelph",
-    "university",
-    "of",
-    "guelph",
-    "computer science",
-    "software engineering",
-    "data science",
-    "cybersecurity",
-    "web development",
-    "programming",
-    "club",
-    "student",
-    "organization",
-    "engineering",
-    "events",
-  ],
+    "The Society of Computing and Information Science, the computer science society at the University of Guelph.",
+  openGraph: { siteName: "SOCIS", type: "website" },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
+  const user = await getUser();
+
   return (
-    <html lang="en">
-      <body className={poppins.className}>{children}</body>
-    </html>
+    <Shell site="home" isSignedIn={user !== null}>
+      {children}
+    </Shell>
   );
 }
