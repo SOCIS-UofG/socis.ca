@@ -11,7 +11,7 @@ export interface Picture {
   photo?: string;
 }
 
-export function isPhoto(image: string): boolean {
+export function isUpload(image: string): boolean {
   try {
     const { protocol, hostname } = new URL(image);
 
@@ -28,7 +28,7 @@ export function toArtImage(art: number): string {
 
 /** An uploaded photo, the algorithm that was picked, or one that goes with the id. */
 export function readPicture(image: string, id: string): Picture {
-  if (isPhoto(image)) {
+  if (isUpload(image)) {
     return { art: hash(id) % ART_COUNT, photo: image };
   }
 

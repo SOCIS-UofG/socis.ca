@@ -1,9 +1,15 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { getHref, LINKS, NAV_ITEMS, POLICIES_ITEM, type Site } from "./sites";
+import { getHref, NAV_ITEMS, POLICIES_ITEM, type Site } from "./sites";
+import { type SiteLinks } from "./siteLinks";
 import { Socials } from "./Socials";
 
-export function Footer({ site }: { site: Site }) {
+interface FooterProps {
+  site: Site;
+  links: SiteLinks;
+}
+
+export function Footer({ site, links }: FooterProps) {
   return (
     <footer className="footer">
       <div className="links">
@@ -12,12 +18,12 @@ export function Footer({ site }: { site: Site }) {
             {item.label}
           </Link>
         ))}
-        <a href={LINKS.github}>GitHub</a>
+        <a href={links.github}>GitHub</a>
       </div>
       <div className="row between">
         <Logo title="SOCIS" />
         <div className="row">
-          <Socials />
+          <Socials links={links} />
         </div>
       </div>
     </footer>

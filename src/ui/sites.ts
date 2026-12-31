@@ -24,13 +24,6 @@ export const SIGN_OUT_PATH = "/api/signout";
 export const SIGN_IN_URL = `${SITES.account}${SIGN_IN_PATH}`;
 export const SIGN_UP_URL = `${SITES.auth}/signup`;
 
-export const LINKS = {
-  discord: "https://discord.com/invite/vhryqfkQ3u",
-  instagram: "https://www.instagram.com/socis.uog/",
-  linktree: "https://linktr.ee/socis",
-  github: "https://github.com/SOCIS-UofG",
-} as const;
-
 export interface NavItem {
   label: string;
   site: Site;

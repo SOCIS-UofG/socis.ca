@@ -1,5 +1,5 @@
 import "server-only";
-import { isPhoto } from "@/ui/picture";
+import { isUpload } from "@/ui/picture";
 import { getPosition, type Position } from "@/ui/roles";
 import { db } from "./db";
 
@@ -19,7 +19,7 @@ export async function getTeam(): Promise<TeamMember[]> {
   return users
     .flatMap(({ id, name, roles, image }) => {
       const position = getPosition(roles);
-      const photo = isPhoto(image) ? image : undefined;
+      const photo = isUpload(image) ? image : undefined;
 
       return position ? [{ id, name, photo, ...position }] : [];
     })

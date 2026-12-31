@@ -62,3 +62,17 @@ model Attempt {
 
   @@index([key, createdAt])
 }
+
+// The links admins changed. The rest are in src/ui/siteLinks.ts
+model SiteLink {
+  name String @id
+  url  String
+}
+
+// The policies on the main site
+model Pdf {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  name      String
+  url       String // An upload, or a file in public/pdfs of the socis.ca repo
+}

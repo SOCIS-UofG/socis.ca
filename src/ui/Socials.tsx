@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { LINKS } from "./sites";
+import { type SiteLinks } from "./siteLinks";
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -28,14 +28,14 @@ function InstagramIcon() {
   );
 }
 
-export function Socials() {
+export function Socials({ links }: { links: SiteLinks }) {
   return (
     <>
-      <a className="button big" href={LINKS.discord}>
+      <a className="button big" href={links.discord}>
         <DiscordIcon />
         Discord
       </a>
-      <a className="button big" href={LINKS.instagram}>
+      <a className="button big" href={links.instagram}>
         <InstagramIcon />
         Instagram
       </a>

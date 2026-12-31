@@ -1,11 +1,9 @@
-import Image from "next/image";
 import { type ReactNode } from "react";
 import { BLACK, GREY, WHITE } from "./colors";
 import LOGO from "./logo.json";
 
 interface GoodsProps {
   name: string;
-  image: string | null;
 }
 
 interface Paint {
@@ -16,7 +14,6 @@ interface Paint {
 type Drawing = (paint: Paint) => ReactNode;
 
 const DARK_CLOTH = "#3b3b42";
-const IMAGE_HOST = "files.stripe.com";
 
 function Print({
   x,
@@ -123,12 +120,8 @@ function findDrawing(name: string): Drawing {
   return DRAWINGS.find(([pattern]) => pattern.test(name))?.[1] ?? drawSticker;
 }
 
-function isStripeImage(image: string | null): image is string {
-  return image?.startsWith(`https://${IMAGE_HOST}/`) ?? false;
-}
-
-/** The photo from Stripe, or a drawing when it doesn't have one. */
-export function Goods({ name, image }: GoodsProps) {
+/** A drawing of whatever the name says it is. */
+export function Goods({ name }: GoodsProps) {
   const isWhite = /white/i.test(name);
   const paint = isWhite
     ? { cloth: WHITE, print: BLACK }
@@ -136,13 +129,9 @@ export function Goods({ name, image }: GoodsProps) {
 
   return (
     <div className="goods">
-      {isStripeImage(image) ? (
-        <Image src={image} alt="" fill sizes="(max-width: 820px) 50vw, 33vw" />
-      ) : (
-        <svg viewBox="0 0 300 310" aria-hidden="true">
-          {findDrawing(name)(paint)}
-        </svg>
-      )}
+      <svg viewBox="0 0 300 310" aria-hidden="true">
+        {findDrawing(name)(paint)}
+      </svg>
     </div>
   );
 }

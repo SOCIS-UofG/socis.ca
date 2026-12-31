@@ -11,8 +11,6 @@ const productsSchema = z.array(
   z.object({
     id: z.string(),
     name: z.string(),
-    price: z.string(),
-    image: z.string().nullable(),
   }),
 );
 

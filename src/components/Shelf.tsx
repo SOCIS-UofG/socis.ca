@@ -14,7 +14,7 @@ export function Shelf({ products }: { products: ShelfProduct[] }) {
         {products.map((product) => (
           <ProductTile
             key={product.id}
-            product={product}
+            name={product.name}
             href={`${SITES.store}/product/${product.id}`}
           />
         ))}
