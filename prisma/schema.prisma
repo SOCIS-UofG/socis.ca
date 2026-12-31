@@ -54,7 +54,7 @@ model Initiative {
   image       String
 }
 
-// Counts emails and sign-ins on auth.socis.ca, so nobody can send or try too many
+// Counts emails and sign-ins on the auth site, so nobody can send or try too many
 model Attempt {
   id        String   @id @default(uuid())
   createdAt DateTime @default(now())
