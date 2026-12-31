@@ -1,6 +1,5 @@
 import { type Metadata, type Viewport } from "next";
 import { type ReactNode } from "react";
-import { getUser } from "@/server/session";
 import { Shell } from "@/ui/Shell";
 import { SITES } from "@/ui/sites";
 
@@ -16,16 +15,6 @@ export const metadata: Metadata = {
   openGraph: { siteName: "SOCIS", type: "website" },
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  const user = await getUser();
-
-  return (
-    <Shell site="home" isSignedIn={user !== null}>
-      {children}
-    </Shell>
-  );
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return <Shell site="home">{children}</Shell>;
 }

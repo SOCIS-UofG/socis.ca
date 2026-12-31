@@ -1,5 +1,7 @@
 # socis.ca
 
+It's live at https://socisuofg.vercel.app.
+
 The main site: the home page, the team, how to join and the policies.
 
 ![The site](docs/screenshot.png)
@@ -10,7 +12,7 @@ It's built with Next.js, React and TypeScript, with Prisma and Postgres for the 
 
 The real database and photo storage are only on Vercel, so you need your own Postgres here.
 
-1. Copy `.env.example` to `.env` and put anything in `NEXTAUTH_SECRET`.
+1. Copy `.env.example` to `.env`.
 2. Start a database. With Docker:
 
 ```bash
@@ -39,8 +41,9 @@ It's on http://localhost:3000. `npm run check` runs the types, the linter and th
 ## Good to know
 
 - Every action in `src/server` checks who you are and what you're allowed to do. Do that in new ones too, because hiding a button doesn't stop anybody.
-- People sign in on auth.socis.ca. This site only reads the cookie, so `NEXTAUTH_SECRET` has to match.
-- All the sites share one database, and only auth.socis.ca's build updates its tables. If you edit `prisma/schema.prisma`, edit it in every repo and deploy auth.socis.ca first.
+
+- All the sites share one database, and only the auth.socis.ca repo's build updates its tables. If you edit `prisma/schema.prisma`, edit it in every repo and deploy auth.socis.ca first.
+- The addresses of all the sites are in `src/ui/sites.ts`. Previews use the ones that start with `dev-`, like https://dev-socisuofg.vercel.app.
 
 ## License
 
